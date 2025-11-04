@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Healthcare Companion - 2G Optimized Bangla Health App"
+    />
+    <title>ShasthoSheba - Healthcare Companion</title>
+
+    <!-- Google Fonts - Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+      <button class="lang-btn active" data-lang="bn">বাংলা</button>
+      <span class="separator">|</span>
+      <button class="lang-btn" data-lang="en">English</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="login-container">
+      <!-- Logo & Heading -->
+      <div class="header-section">
+        <div class="logo">
+          <span class="logo-icon">🌿</span>
+        </div>
+        <h1 class="app-title bn">ShasthoSheba</h1>
+        <h1 class="app-title en" style="display: none">ShasthoSheba</h1>
+        <p class="app-subtitle bn">স্বাস্থ্যসেবা</p>
+        <p class="app-subtitle en" style="display: none">
+          Your Healthcare Companion
+        </p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="form-container">
+        <div class="auth-tabs">
+          <button class="tab-btn active bn" data-tab="login">লগইন করুন</button>
+          <button
+            class="tab-btn active en"
+            data-tab="login"
+            style="display: none"
+          >
+            Login
+          </button>
+          <button class="tab-btn bn" data-tab="signup">নিবন্ধন করুন</button>
+          <button class="tab-btn en" data-tab="signup" style="display: none">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Login Tab -->
+        <div class="tab-content active" id="loginTab">
+          <form class="auth-form" id="loginForm">
+            <div class="form-group">
+              <label class="bn">ফোন নম্বর</label>
+              <label class="en" style="display: none">Phone Number</label>
+              <input type="tel" name="phone" placeholder="+880 1712 345678" />
+            </div>
+
+            <div class="form-group">
+              <label class="bn">পাসওয়ার্ড</label>
+              <label class="en" style="display: none">Password</label>
+              <input type="password" name="password" placeholder="••••••••" />
+            </div>
+
+            <button type="submit" class="submit-btn bn">লগইন করুন</button>
+            <button type="submit" class="submit-btn en" style="display: none">
+              Login
+            </button>
+          </form>
+        </div>
+
+        <!-- Signup Tab -->
+        <div class="tab-content" id="signupTab">
+          <form class="auth-form" id="signupForm">
+            <div class="form-group">
+              <label class="bn">ফোন নম্বর</label>
+              <label class="en" style="display: none">Phone Number</label>
+              <input type="tel" name="phone" placeholder="+880 1712 345678" />
+            </div>
+
+            <div class="form-group">
+              <label class="bn">পাসওয়ার্ড</label>
+              <label class="en" style="display: none">Password</label>
+              <input type="password" name="password" placeholder="••••••••" />
+            </div>
+
+            <div class="form-group">
+              <label class="bn">বিভাগ</label>
+              <label class="en" style="display: none">Division</label>
+              <select name="division" id="divisionSelect">
+                <option value="">সিলেক্ট করুন / Select</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="bn">জেলা</label>
+              <label class="en" style="display: none">District</label>
+              <select name="district" id="districtSelect">
+                <option value="">
+                  প্রথমে বিভাগ সিলেক্ট করুন / Select division first
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="bn">উপজেলা</label>
+              <label class="en" style="display: none">Upazila</label>
+              <select name="upazila" id="upazilaSelect">
+                <option value="">
+                  প্রথমে জেলা সিলেক্ট করুন / Select district first
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="bn">ইউনিয়ন</label>
+              <label class="en" style="display: none">Union</label>
+              <select name="union" id="unionSelect">
+                <option value="">
+                  প্রথমে উপজেলা সিলেক্ট করুন / Select upazila first
+                </option>
+              </select>
+            </div>
+
+            <div style="display: flex; justify-content: center">
+              <input
+                type="checkbox"
+                id="myCheckbox"
+                name="option1"
+                value="value1"
+              />
+              &nbsp;
+              <label for="myCheckbox">সেচ্ছাসেবী হতে চাই</label>
+            </div>
+
+            <!-- Form elements to show/hide -->
+            <div class="auth-form" id="extraForm" style="display: none; margin-top: 10px">
+              <div class="form-group">
+                <label class="bn">নাম</label>
+                <label class="en" style="display: none"></label>
+                <input type="tel" name="phone" placeholder="আপনার নাম লিখুন" />
+              </div>
+
+              <div class="form-group">
+                <label class="bn">গ্রাম</label>
+                <label class="en" style="display: none"></label>
+                <input type="tel" name="phone" placeholder="আপনার গ্রামের নাম লিখুন" />
+              </div>
+
+              <div class="form-group">
+                <label class="bn">দক্ষতা</label>
+                <label class="en" style="display: none"
+                  >আপনার গ্রামের নাম লিখুন</label
+                >
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="মানসিক স্বাস্থ্য, প্রাথমিক চিকিৎসা , শিশু স্বাস্থ্য "
+                />
+              </div>
+
+              <div class="form-group">
+              <label class="bn">ট্রেনিং এনজিও</label>
+              <label class="en" style="display: none">Union</label>
+              <select name="union" id="unionSelect">
+                <option value="">
+                  এনজিও সিলেক্ট করুন
+                </option>
+                <option value="BRAC">BRAC</option>
+                <option value="ASA">ASA</option>
+                <option value="Proshika">Proshika</option>
+                <option value="Other">অন্যান্য</option>
+              </select>
+            </div>
+
+            </div>
+
+            <script>
+              const checkbox = document.getElementById("myCheckbox");
+              const extraForm = document.getElementById("extraForm");
+
+              checkbox.addEventListener("change", function () {
+                if (this.checked) {
+                  extraForm.style.display = "block"; // show
+                } else {
+                  extraForm.style.display = "none"; // hide
+                }
+              });
+            </script>
+
+            <a href="app.html">
+              <button type="submit" class="submit-btn bn">নিবন্ধন করুন</button>
+              <button type="submit" class="submit-btn en" style="display: none">
+                Sign Up
+              </button>
+            </a>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-section">
+        <a href="metrics.html" style="color: rgb(73, 73, 73);">Analytics</a>
+        <p>&copy; 2025 স্বাস্থ্যসেবা</p>
+      </div>
+    </div>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

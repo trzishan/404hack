@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <meta name="description" content="ShasthoSheba - Metrics Dashboard" />
+    <title>ShasthoSheba - Metrics</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/metrics.css" />
+  </head>
+  <body style="display: flex; flex-direction: column; align-items: flex-start;">
+    <div>
+        <a href="app.html" class="nav-link active" style="background-color: #4B9560; color: white;">হোম</a>
+    </div>
+    <br>
+
+    <!-- Metrics Page -->
+    <div class="metrics-container">
+      <div class="metrics-header">
+        <h1 class="metrics-title bn">মেট্রিকস</h1>
+        <h1 class="metrics-title en" style="display: none">Metrics</h1>
+        <p class="metrics-subtitle bn">স্বাস্থ্যসেবা মেট্রিক্স</p>
+        <p class="metrics-subtitle en" style="display: none">Healthcare Metrics</p>
+      </div>
+
+      <!-- Filters Section -->
+      <div class="filters-section">
+        <!-- District Dropdown -->
+        <div class="filter-item">
+          <label class="bn">জেলা</label>
+          <label class="en" style="display: none">District</label>
+          <select name="district" id="districtSelect">
+            <option class="priority-selector" value="">সিলেক্ট করুন / Select</option>
+          </select>
+        </div>
+
+        <!-- Upazila Dropdown -->
+        <div class="filter-item">
+          <label class="bn">উপজেলা</label>
+          <label class="en" style="display: none">Upazila</label>
+          <select name="upazila" id="upazilaSelect">
+            <option value="">প্রথমে জেলা সিলেক্ট করুন / Select district first</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Metrics Display -->
+      <div class="metrics-display">
+        <!-- Total Check-ins -->
+        <div class="metrics-item">
+          <h3 class="metrics-heading bn">মোট চেক-ইন</h3>
+          <h3 class="metrics-heading en" style="display: none">Total Check-ins</h3>
+          <p class="metrics-data">1500</p>
+        </div>
+
+        <!-- Number of Requests -->
+        <div class="metrics-item">
+          <h3 class="metrics-heading bn">মোট অনুরোধ</h3>
+          <h3 class="metrics-heading en" style="display: none">Total Requests</h3>
+          <p class="metrics-data">120</p>
+        </div>
+
+        <!-- Most Viewed Content Topics -->
+        <div class="metrics-item">
+          <h3 class="metrics-heading bn">সর্বাধিক দেখা বিষয়বস্তু</h3>
+          <h3 class="metrics-heading en" style="display: none">Most Viewed Content Topics</h3>
+          <ul class="metrics-list">
+            <li class="metrics-list-item">মানসিক স্বাস্থ্য</li>
+            <li class="metrics-list-item">প্রাথমিক চিকিৎসা</li>
+            <li class="metrics-list-item">শিশু স্বাস্থ্য পরিচর্যা</li>
+            <li class="metrics-list-item">টিকাদান তথ্য</li>
+            <li class="metrics-list-item">জীবনযাত্রা পরামর্শ</li>
+          </ul>
+        </div>
+
+        <!-- Facility Search Trends -->
+        <div class="metrics-item">
+          <h3 class="metrics-heading bn">ফ্যাসিলিটি সার্চ ট্রেন্ডস</h3>
+          <h3 class="metrics-heading en" style="display: none">Facility Search Trends</h3>
+          <ul class="metrics-list">
+            <li class="metrics-list-item">সাহায্য</li>
+            <li class="metrics-list-item">মাতৃত্বকালীন সেবা</li>
+            <li class="metrics-list-item">টিকা কর্মসূচী তথ্য</li>
+            <li class="metrics-list-item">মানসিক স্বাস্থ্য সেবা</li>
+            <li class="metrics-list-item">দাঁতের যত্ন</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/metrics.js"></script>
+  </body>
+</html>

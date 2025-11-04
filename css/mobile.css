@@ -1,0 +1,96 @@
+/* ============================================
+   Mobile-First Responsive Styles
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Header adjustments */
+    .header .container {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    /* Hero text */
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    /* Quick actions - single column */
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Mood options - wider grid */
+    .mood-options {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .mood-btn {
+        min-height: 80px;
+    }
+    
+    /* Chart responsive */
+    #progressCanvas {
+        width: 100%;
+    }
+    
+    /* Map full width */
+    .map-container {
+        height: 300px;
+    }
+    
+    /* Priority options stacked */
+    .priority-options {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Section spacing */
+    .section {
+        padding: var(--spacing-md) 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .mood-options {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .nav {
+        font-size: 0.9rem;
+    }
+}
+
+/* Portrait mode optimizations */
+@media (orientation: portrait) {
+    .action-card {
+        min-height: 120px;
+    }
+}
+
+/* Landscape mode optimizations */
+@media (orientation: landscape) and (max-height: 500px) {
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-subtitle {
+        display: none;
+    }
+}
+

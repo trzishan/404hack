@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Healthcare Companion - 2G Optimized Bangla Health App"
+    />
+    <title>ShasthoSheba - App</title>
+
+    <!-- Google Fonts - Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/mobile.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <span class="logo-icon">🌿</span>
+          <h1>ShasthoSheba</h1>
+        </div>
+        <nav class="nav">
+          <span class="nav-link" id="statusIndicator" style="color: green;">Online</span>
+
+<script>
+  const statusIndicator = document.getElementById("statusIndicator");
+
+  function updateStatus() {
+    if (navigator.onLine) {
+      statusIndicator.textContent = "Online";
+      statusIndicator.style.color = "green";
+    } else {
+      statusIndicator.textContent = "Offline";
+      statusIndicator.style.color = "red";
+    }
+  }
+
+  // Initial check
+  updateStatus();
+
+  // Listen for changes
+  window.addEventListener("online", updateStatus);
+  window.addEventListener("offline", updateStatus);
+</script>
+
+          <a href="#home" class="nav-link active">হোম</a>
+          <a href="#profile" class="nav-link">প্রোফাইল</a>
+          <a href="#callKorun" class="nav-link">কল করুন</a>
+
+          <a href="index.html"
+            ><button class="logout-btn" id="logoutBtn">Logout</button></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Home Section -->
+      <section id="home" class="section active">
+        <div class="container">
+          <div class="hero">
+            <h2>স্বাগতম, ShasthoSheba তে! 🏥</h2>
+            <p class="hero-subtitle">
+              আপনার স্বাস্থ্য সুরক্ষা আপনার হাতের মুঠোয়
+            </p>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+              <a href="#mental-health" class="action-card">
+                <span class="card-icon">😊</span>
+                <h3>আপনার অনুভূতি</h3>
+                <p>আজ আপনার মনের অবস্থা কি?</p>
+              </a>
+
+              <a href="#map" class="action-card">
+                <span class="card-icon">📍</span>
+                <h3>ডাক্তার খুঁজুন</h3>
+                <p>নিকটস্থ স্বাস্থ্যকেন্দ্র</p>
+              </a>
+
+              <a href="#symptom-search" class="action-card">
+                <span class="card-icon">🔍</span>
+                <h3>লক্ষণ অনুসন্ধান</h3>
+                <p>প্রাকৃতিক ভাষায় অনুসন্ধান</p>
+              </a>
+
+              <a href="#help" class="action-card">
+                <span class="card-icon">🤝</span>
+                <h3>সাহায্য</h3>
+                <p>নিজের পরিচয় গোপন রাখুন</p>
+              </a>
+
+              <a href="#maternity" class="action-card">
+                <span class="card-icon">👩‍🍼</span>
+                <h3>মাতৃত্ব</h3>
+                <p>মাতৃত্বকালীন সেবা নিন</p>
+              </a>
+
+              <a href="#events" class="action-card">
+                <span class="card-icon">🩺</span>
+                <h3>স্বাস্থ্য কর্মসূচী</h3>
+                <p>স্বাস্থ্য সচেতন হোন</p>
+              </a>
+
+              <a href="#seasonal" class="action-card">
+                <span class="card-icon">🫀</span>
+                <h3>আজকের স্বাস্থ্যকথা</h3>
+                <p>পরিস্থিতি অনুযায়ী স্বাস্থ্য পরামর্শ</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mental Health Section -->
+      <section id="mental-health" class="section">
+        <div class="container">
+          <h2>দৈনন্দিন মানসিক স্বাস্থ্য সহচর</h2>
+
+          <!-- Mood Meter -->
+          <div class="mood-meter">
+            <h3>আজ আপনার মনের অবস্থা কেমন?</h3>
+            <div class="mood-options">
+              <button class="mood-btn" data-mood="1">
+                <span class="mood-emoji">😔</span>
+                <span class="mood-label">অসুস্থ/খারাপ</span>
+              </button>
+              <button class="mood-btn" data-mood="2">
+                <span class="mood-emoji">🙁</span>
+                <span class="mood-label">কিছুটা খারাপ</span>
+              </button>
+              <button class="mood-btn" data-mood="3">
+                <span class="mood-emoji">😐</span>
+                <span class="mood-label">ঠিক আছে</span>
+              </button>
+              <button class="mood-btn" data-mood="4">
+                <span class="mood-emoji">🙂</span>
+                <span class="mood-label">ভালো</span>
+              </button>
+              <button class="mood-btn" data-mood="5">
+                <span class="mood-emoji">😊</span>
+                <span class="mood-label">খুব ভালো</span>
+              </button>
+            </div>
+
+            <!-- Voice Input -->
+            <button class="voice-input-btn">
+              <span class="mic-icon">🎤</span>
+              কণ্ঠে বলুন
+            </button>
+          </div>
+
+          <!-- Wellness Tips -->
+          <div class="wellness-tips">
+            <h3>আজকের টিপস</h3>
+            <div class="tips-list" id="tipsList">
+              <!-- Tips loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Progress Chart -->
+          <div class="progress-chart">
+            <h3>সপ্তাহের অগ্রগতি</h3>
+            <canvas id="progressCanvas" width="300" height="150"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Map Section -->
+      <section id="map" class="section">
+        <div class="container">
+          <h2>স্বাস্থ্য মানচিত্র - ডাক্তার কই?</h2>
+
+          <!-- Map Container -->
+          <div class="map-container">
+            <div id="healthMap" class="map"></div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <input type="text" id="mapSearch" placeholder="খুঁজুন..." />
+            <button class="search-btn">🔍</button>
+          </div>
+
+            <button class="voice-input-btn">
+              <span class="mic-icon">🎤</span>
+              কণ্ঠে বলুন
+            </button>
+          <br>
+
+          <!-- Nearest Healthcare Points -->
+          <div class="healthcare-points">
+            <h3>নিকটস্থ স্বাস্থ্যকেন্দ্র</h3>
+            <div class="points-list" id="pointsList">
+              <!-- Points loaded dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Map Section -->
+      <section id="seasonal" class="section">
+        <div class="container">
+          <h2>ঋতুভিত্তিক রোগ ও সতর্কতা</h2>
+
+        <!-- Search Bar -->
+          <div class="search-bar">
+            <input type="text" id="mapSearch" placeholder="খুঁজুন..." />
+            <button class="search-btn">🔍</button>
+          </div>
+
+            <button class="voice-input-btn">
+              <span class="mic-icon">🎤</span>
+              কণ্ঠে বলুন
+            </button>
+          <br>
+
+          
+        </div>
+      </section>
+      
+      <!-- Health Map Section -->
+      <section id="symptom-search" class="section">
+        <div class="container">
+          <h2>আপনার কী ধরণের সমস্যা হচ্ছে</h2>
+
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <input type="text" id="mapSearch" placeholder="জ্বর, মাথা ব্যথা" />
+            <button class="search-btn">🔍</button>
+          </div>
+
+          <!-- Voice Input -->
+            <button class="voice-input-btn">
+              <span class="mic-icon">🎤</span>
+              কণ্ঠে বলুন
+            </button>
+          <br>
+        </div>
+      </section>
+
+      <section id="profile" class="section">
+        <!-- Profile Info -->
+      <div class="profile-info">
+        <div class="profile-card">
+          <h2 class="profile-heading bn">প্রোফাইল</h2>
+          <h2 class="profile-heading en" style="display: none">Profile</h2>
+
+          <!-- Name -->
+          <div class="profile-item">
+            <label class="bn">নাম</label>
+            <label class="en" style="display: none">Name</label>
+            <p class="profile-data">ইউজারের নাম</p>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="profile-item">
+            <label class="bn">ফোন নম্বর</label>
+            <label class="en" style="display: none">Phone Number</label>
+            <p class="profile-data">+880 1XXX-XXXXXX</p>
+          </div>
+
+          <div class="profile-item">
+            <label class="bn">প্রোফাইলের ধরণ</label>
+            <label class="en" style="display: none">Profile Type</label>
+            <p class="profile-data bn">সেচ্ছাসেবী (Volunteer)</p>
+          </div>
+          
+          <!-- NGO Verification Status -->
+          <div class="profile-item">
+            <label class="bn">এনজিও যাচাইকরণ</label>
+            <label class="en" style="display: none">NGO Verification</label>
+            <p class="profile-data">প্রমাণিত (Verified)</p>
+          </div>
+
+          <!-- Edit Profile Button -->
+          <div class="profile-action">
+            <button class="submit-btn bn">এডিট প্রোফাইল</button>
+            <button class="submit-btn en" style="display: none">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      
+      <!-- Anonymous Help Section -->
+      <section id="help" class="section">
+        <div class="container">
+          <h2>সাহায্য</h2>
+          <div class="incognito-notice">
+            <span class="incognito-icon">🕵️</span>
+            <p>
+              এই মোডে আপনার কোন তথ্য সেভ হবে না। শুধু আপনার সমস্যার কথা জানাবেন
+              এবং আমরা আপনাকে সহায়তা করবো।
+            </p>
+          </div>
+
+          <!-- Help Form -->
+          <form id="helpForm" class="help-form">
+            <select id="requestType" required>
+              <option value="">সমস্যার ধরন</option>
+              <option value="mental_health">মানসিক স্বাস্থ্য</option>
+              <option value="medical">চিকিৎসা</option>
+              <option value="legal">আইনগত</option>
+              <option value="domestic">পারিবারিক</option>
+              <option value="other">অন্যান্য</option>
+            </select>
+
+            <input type="text" id="helpTitle" placeholder="শিরোনাম" required />
+            <textarea
+              id="helpDescription"
+              placeholder="আপনার সমস্যার বিবরণ"
+              rows="6"
+              required
+            ></textarea>
+
+            <div class="priority-selector">
+              <select id="requestType" required>
+                <option value="">সমস্যার মাত্রা</option>
+                <option value="mental_health">নিম্ন</option>
+                <option value="medical">মাধ্যম</option>
+                <option value="legal">উচ্চ</option>
+                <option value="domestic">জরুরি</option>
+              </select>
+            </div>
+
+            <button type="submit" class="submit-btn">জমা দিন</button>
+            <p style="margin-top: 16px">
+              আমাদের প্রতিনিধি আপনার সাথে ৪৮ ঘন্টার মধ্যে যোগাযোগ করবে।
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Maternity Help Section Mission 5 -->
+      <section id="maternity" class="section">
+        <div class="container">
+          <h2>মাতৃত্বকালীন সেবা</h2>
+          <div class="incognito-notice">
+            <span class="incognito-icon">👶</span>
+            <p>
+              আপনার শিশুর জন্মের সম্ভাব্য তারিখ দিন। আপনার চেকআপের তারিখ এবং
+              পরবর্তীতে টিকা দেয়ার তারিখগুলো জানিয়ে দেয়া হবে।
+            </p>
+          </div>
+
+          <!-- Help Form -->
+          <form id="helpForm" class="help-form">
+            <label for="birthday">শিশুর জন্ম তারিখ</label>
+            <input type="date" id="birthday" name="birthday" />
+
+            <button type="submit" class="submit-btn">জমা দিন</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Event Calendar Section Mission 7 -->
+      <section id="events" class="section">
+        <div class="incognito-notice" style="display: flex; flex-direction: column;">
+    <div class="eventInfo">
+      <p>৭ নভেম্বর, ২০২৫, সকাল ১০ঃ০০</p>
+      <p>স্থানঃ কমিউনিটি হেলথ সেন্টার, দুবলার চর।</p>
+    </div>
+    <p><b>ফ্রি স্বাস্থ্য পরীক্ষা</b></p>
+  </div>
+
+  <div class="incognito-notice" style="display: flex; flex-direction: column;">
+    <div class="eventInfo">
+      <p>১০ নভেম্বর, ২০২৫, সকাল ৯ঃ৩০</p>
+      <p>স্থানঃ আলোরকোল গ্রাম, দুবলার চর।</p>
+    </div>
+    <p><b>রক্তদান কর্মসূচী</b></p>
+  </div>
+
+  <div class="incognito-notice" style="display: flex; flex-direction: column;">
+    <div class="eventInfo">
+      <p>১৫ নভেম্বর, ২০২৫, সকাল ১১ঃ০০</p>
+      <p>স্থানঃ জয়মনিরঘোল সরকারি প্রাথমিক বিদ্যালয়, দুবলার চর।</p>
+    </div>
+    <p><b>স্কুলে মানসিক স্বাস্থ্য সচেতনতা</b></p>
+  </div>
+
+  <div class="incognito-notice" style="display: flex; flex-direction: column;">
+    <div class="eventInfo">
+      <p>২০ নভেম্বর, ২০২৫, সকাল ৯ঃ০০</p>
+      <p>স্থানঃ আশার আলো ক্লিনিক, দুবলার চর।</p>
+    </div>
+    <p><b>টিকাদান কর্মসূচী</b></p>
+  </div>
+
+  <div class="incognito-notice" style="display: flex; flex-direction: column;">
+    <div class="eventInfo">
+      <p>২৫ নভেম্বর, ২০২৫, বিকেল ৩ঃ০০</p>
+      <p>স্থানঃ দুবলার চর মহিলা কেন্দ্র।</p>
+    </div>
+    <p><b>মানসিক স্বাস্থ্য কর্মশালা</b></p>
+  </div>
+</div>
+      </section>
+
+
+      <!-- Event Calendar Section Mission 7 -->
+      <section id="callKorun" class="section">
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>স্বাস্থ্য বাতায়ন (সরকারি মেডিকেল পরামর্শ)</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">১৬২৬৩</p>
+  </div>
+</div>
+
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>জাতীয় তথ্যসেবা ও সামাজিক সহায়তা কল সেন্টার</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">৩৩৩</p>
+  </div>
+</div>
+
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>DGHS COVID ও সাধারণ স্বাস্থ্য তথ্য হেল্পলাইন</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">১০৬৫৫</p>
+  </div>
+</div>
+
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>পরিবার পরিকল্পনা ও স্বাস্থ্য তথ্য লাইন (DGFP)</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">১৬৪৬৩</p>
+  </div>
+</div>
+
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>IEDCR (সংক্রামক রোগ ও জনস্বাস্থ্য তথ্য)</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">১৬৩৬৩</p>
+  </div>
+</div>
+
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>মানসিক স্বাস্থ্য সহায়তা (জাতীয় হেল্পলাইন)</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">১৩২৩</p>
+  </div>
+</div>
+
+<div class="incognito-notice" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+  <div class="eventInfo">
+    <p><b>মনোবিদ্যা সহায়তা হেল্পলাইন (ব্র্যাক মাইন্ড)</b></p>
+    <p style="font-size: 1.3em; font-weight: bold;">০৯৬৬৬৭০০১০০</p>
+  </div>
+</div>
+      </section>
+
+      <!-- Profile Section -->
+      <section id="profile" class="section">
+        <div class="container">
+          <h2>প্রোফাইল</h2>
+          <div class="profile-info" id="profileInfo">
+            <!-- Profile info loaded dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <a href="metrics.html" style="color: rgb(73, 73, 73);">Analytics</a>
+        <p>&copy; 2025 স্বাস্থ্যসেবা</p>
+      </div>
+    </footer>
+
+    <!-- Service Worker Registration -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/service-worker.js")
+          .then((reg) => console.log("Service Worker registered"))
+          .catch((err) => console.log("Service Worker registration failed"));
+      }
+    </script>
+
+    <script src="js/app.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/offline.js"></script>
+  </body>
+</html>
